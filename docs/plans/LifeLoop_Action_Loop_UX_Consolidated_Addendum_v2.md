@@ -1,5 +1,9 @@
 # LifeLoop Action Loop UX — Consolidated Addendum
 
+> 从[产品设计总览](../README.md)查场景覆盖，从[基础用例](2026-09-09-action-loop-ux-design.md)查原始反例。
+> 本文保留 9 月的实现基线。12 月的[键盘入口](2026-12-14-keyboard-design.md)与
+> [Apple 专属空间和单写保护](2026-12-15-apple-sync-design.md)更新了对应部分。
+
 **Revision 2 — Editor-first · Native-first · Keyboard-complete**
 
 Status: **product direction plus the bounded implementation milestone in section 14; features outside that milestone remain proposed.**

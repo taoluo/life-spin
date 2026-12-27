@@ -1,5 +1,7 @@
 # Why leave SilverBullet
 
+> [Migration retrospective](docs/SILVERBULLET-TO-VSCODE.md) · [Retained semantics](docs/RETAINED-SB-SCOPE.md) · [Versioned evidence](docs/CAPABILITY-MATRIX.md)
+
 Deliverable 0.1 of `LifeOS Execution Plan.md`, written before the expensive parts.
 
 This is not a complaint about SilverBullet. It is a small, well-made project doing something
@@ -61,7 +63,7 @@ LifeLoop's completion stamping resolves against.
 
 Owning the semantic layer does not make that churn disappear — it converts it from *breakage on
 upgrade* into *a pinned commit and a differential test*, which is precisely what
-`vendor/silverbullet/PROVENANCE.md` and the conformance suite now do. Same upstream, same
+the [pinned manifest](vendor/silverbullet/MANIFEST.json) and the conformance suite now do. Same upstream, same
 semantics, on our own clock.
 
 ## What this costs, stated rather than discovered

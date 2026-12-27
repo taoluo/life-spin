@@ -1,10 +1,12 @@
 # Relationship data surfaces
 
-Status: implemented and qualified on `vscode-implementation`.
+This records the relationship work on `vscode-implementation`. See the
+[product overview](../README.md) and [evidence by version](../CAPABILITY-MATRIX.md)
+for the current scope of meeting briefs and Apple verification.
 
-This design selects the useful, low-cost parts of
-[`silverbullet/docs/Concepts/all-in-one-design.md`](../../silverbullet/docs/Concepts/all-in-one-design.md)
-without turning LifeLoop into a second Notion, SilverBullet runtime, CRM database or PKM host.
+The [capability decisions below](#all-in-one-capability-disposition) summarize the ideas
+selected from `silverbullet/docs/Concepts/all-in-one-design.md` in a separate reference checkout.
+See the [cross-domain scenarios](../all-in-one-app-roadmap.md) for the broader product rationale.
 It builds on the implemented Personal Relationship Loop: Person pages, explicit Journal
 interactions, reconnect signals, follow-up tasks and Person Context.
 

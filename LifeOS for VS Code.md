@@ -1,5 +1,8 @@
 # LifeOS for VS Code
 
+> [产品设计总览](docs/README.md)串联本愿景与后续决策。第 38 节的成功标准仍适用。
+> 第 22–26 节的 Notes 流向和存储假设已有调整，使用前请看[当前同步边界](docs/USER-GUIDE.md#11-apple-notesreminders-与-calendar)。
+
 > **2026-09-08 scope revision — current VS Code contract:**
 > [Foam / LifeLoop ownership](docs/plans/2026-09-08-foam-boundary.md) supersedes the
 > general PKM implementation assignments below. Foam owns ordinary note navigation,

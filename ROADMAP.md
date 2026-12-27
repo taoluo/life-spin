@@ -1,5 +1,9 @@
 # LifeLoop roadmap
 
+> This roadmap covers the [original SilverBullet library](LifeLoop.md).
+> For VS Code, use the [product overview and design map](docs/README.md).
+> Inbox actions, Upcoming grouping and Apple binding rules differ between the two clients.
+
 Scope, in the order it gets built. `DESIGN.md` holds the rules that outlive this file; this one is
 expected to change as phases land.
 
@@ -53,6 +57,9 @@ universe()      not inComment
   → open()      not done
   → actionable()  and not #waiting/#someday    ← nothing to filter on until now
 ```
+
+This describes the original SilverBullet library. The [VS Code and CLI contract](DESIGN.md#the-operational-task-universe)
+also excludes `[cancelled]` from open work. The VS Code client offers Cancel Task and Reopen.
 
 **Upcoming.** `LifeLoop/Pages/Upcoming.md`, the next `upcomingDays` (14) grouped by day. A task with
 both dates appears **once**: grouped by `scheduled` — the day you meant to work on it — with the

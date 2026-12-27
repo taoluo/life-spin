@@ -1,6 +1,8 @@
 # Retained SilverBullet compatibility
 
-Current decision rule, 2026-09-08: functionality demonstrated by official SB examples is
+[Migration rationale and outstanding gaps](SILVERBULLET-TO-VSCODE.md) · [Compatibility contract](../COMPATIBILITY.md) · [Evidence by version](CAPABILITY-MATRIX.md)
+
+Decision rule adopted on 2026-09-08: functionality demonstrated by official SB examples is
 retained by default. It may be replaced when LifeLoop's task contract or a verified Foam/VS Code
 feature covers the behavior, or deferred when a concrete implementation-cost assessment shows
 that it would create another editor/runtime platform. Absence from the trial vault is never a
@@ -28,7 +30,7 @@ deletion reason. Declaration acceptance is not reported as runtime compatibility
 | Ordinary embeds | Foam preview | Embed and LifeLoop query composition passes in both plugin orders. |
 | Page queries and saved page organization | Foam Queries / Smart Folders | Query list/table runtime passes; saved-query contributions and format confirmed. |
 | Search, Quick Open, Explorer, Outline, Git/diff | VS Code | Host-native. |
-| Ordinary file rename | Foam / VS Code | Dirty-reference update passes. Released Foam folder rename remains a documented failure. |
+| Ordinary file and folder rename | Foam / VS Code | The isolated tests cover dirty references and one moved child with a heading link. |
 
 ## Retained compatibility surfaces with limited runtime behavior
 
@@ -59,7 +61,7 @@ future work can target a real workflow without treating an API checklist as proo
 
 - Ordinary Foam clicks do not understand SB `page@anchor`; use `lifeloop.openSbRef`.
 - Special SB refs are not transactionally rewritten on page/folder rename.
-- Foam 0.44.6 folder rename loses definition targets after moving descendants. LifeLoop does not
-  mask this with a private rename implementation.
+- Complex directory moves and ambiguous basenames need manual checks. LifeLoop leaves ordinary
+  link rewrites to Foam.
 - Three live SilverBullet conformance checks require a running SB client and remain skipped when
   it is absent. Headless extraction and mutation comparisons still run.

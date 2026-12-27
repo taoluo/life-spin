@@ -1,5 +1,14 @@
 # LifeLoop design contract
 
+> [Product overview and decision history](docs/README.md#设计文档地图) · [Current evidence and exceptions](docs/CAPABILITY-MATRIX.md)
+>
+> The ownership and source validation rules apply across clients. The Space Lua examples
+> describe the original library. For VS Code, see the [keyboard design](docs/plans/2026-12-14-keyboard-design.md),
+> [per-vault Apple sync design](docs/plans/2026-12-15-apple-sync-design.md)
+> and [mobile capture rules](docs/plans/2026-12-15-mobile-capture-design.md).
+> For the December builds, the [sync revisions](docs/README.md#apple-同步沿革) take precedence
+> over older descriptions of missing bindings and rebuildable state.
+
 > **2026-09-08 scope revision — current VS Code contract:**
 > [Foam / LifeLoop ownership](docs/plans/2026-09-08-foam-boundary.md) supersedes the
 > general PKM implementation assignments below. Foam owns ordinary note navigation,

@@ -1,5 +1,8 @@
 # Action loop UX enhancement
 
+> [产品设计总览](../README.md)按场景核对了这些需求。
+> [增补 v2](LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md#sec-3)保留 A–D 编号和原始反例，并记录后续修订。
+
 Status: proposed design; implementation and qualification are not implied.
 Date: 2026-09-09. Source baseline: `064b987` (`vscode-implementation`).
 Revision: ownership and delivery-boundary clarification; no implementation claims added.

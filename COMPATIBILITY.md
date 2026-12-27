@@ -20,7 +20,8 @@ relations                       aspiring pages and link resolution
 ## Tier 2 — vendored implementation
 
 Code copied at a pinned commit, local edits held at **zero** and enforced by
-`npm run vendor:check`. See `vendor/silverbullet/PROVENANCE.md`.
+`npm run vendor:check`. See the [pinned source manifest](vendor/silverbullet/MANIFEST.json)
+and [retained compatibility scope](docs/RETAINED-SB-SCOPE.md).
 
 ## Tier 3 — ours
 
@@ -28,6 +29,22 @@ Projections, signals, the mutation set, retrieval, the store. Not expected to tr
 SilverBullet and never compared against it. `today()`, `upcoming()`, `review()` and
 `projectSignals()` are LifeLoop's, and asking SilverBullet what it thinks Today means is asking a
 question it has no answer to.
+
+`extractObjects` still exposes the pinned upstream result. The [LifeLoop index adapter](packages/semantic-core/src/extract.ts)
+uses the actual checkbox and configured task states when inline attributes override `done` or
+`state`. It retains invalid direct task dates so YAML cannot move an impossible date to another
+month or make an invalid schedule look absent. Disk and editor indexes share this rule.
+Run the ordinary CLI index command once before querying a vault indexed by an older version.
+
+The December 2026 builds use [VS Code and CLI query contract](packages/semantic-core/src/contract.ts)
+**2.0.0**. The earlier source baseline `2d7b707` uses 1.1.0. See the [migration comparison](docs/SILVERBULLET-TO-VSCODE.md).
+The exact marker `[cancelled]` remains in `universe` with `done: false` and is excluded from
+`open`, its derived views and completion totals. Prefer `open` for outstanding work. Raw queries
+must also exclude cancelled and commented tasks. The original SilverBullet library is unchanged.
+If `cancelled` was your own state, rename its declaration and the corresponding Markdown markers
+before loading the vault. Undeclared uses already count as cancelled. Reindex the CLI with the
+same effective task states as VS Code. Neither the SQLite schema nor the VSIX package version
+tracks the query contract version.
 
 ---
 
@@ -111,8 +128,18 @@ rendering; nested LifeLoop execution is not promised. Legacy SB source refs have
 explicit `lifeloop.openSbRef` command, not a replacement ordinary wiki-link system. Foam's block anchors and
 ambiguous-link resolution differ from SB. See [migration limits](docs/FOAM.md).
 
+## Reproducing the script checks
+
+Two offline tests read the official example pages in `silverbullet/docs` from the repository root.
+The [Lua host check](packages/semantic-core/src/lua/real.test.ts) runs blocks, while the
+[migration inventory](packages/vscode/test/report.test.ts) classifies the APIs they mention.
+The vendored parser does not include these pages. Use the `docs/` tree from the commit in
+[the manifest](vendor/silverbullet/MANIFEST.json) in a separate checkout or isolated test copy.
+The root `silverbullet/` directory is ignored by Git. A missing fixture fails those two tests.
+The [live checks](test/conformance/live.test.ts) separately require a running test client.
+
 ## Upgrading the pin
 
 Never follow upstream main implicitly. Use the vendor-sync/check scripts, run the regression
 suite, and explicitly accept semantic changes. Foam is independently versioned; its coexistence
-smoke gate uses 0.44.6 and VS Code 1.136.1. Passing that gate is not full SB/Foam equivalence.
+smoke gate pairs the [latest stable Foam release](docs/FOAM.md#reproduce-coexistence-checks) with VS Code 1.136.1. Passing that gate is not full SB/Foam equivalence.

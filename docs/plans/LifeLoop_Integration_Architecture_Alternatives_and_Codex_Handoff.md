@@ -1,5 +1,10 @@
 # ADR: LifeLoop integration ownership and handoff
 
+> [产品设计总览](../README.md) · [当前 Apple 同步设计](2026-12-15-apple-sync-design.md)
+>
+> 第 4 节描述早期的窗口级存储。当前版本在同一 Mac 账户下为每个物理笔记库单独保存同步记录。
+> 第 5 节是交接要求，当前回归结果见[隔离样例](../CAPABILITY-MATRIX.md#2026-12-15-十项修复与回归验证)。
+
 状态：Accepted direction；每项实现状态需独立验证。
 基线：`0febfe2`。
 上位范围：[`LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md`](./LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md)。

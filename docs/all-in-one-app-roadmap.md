@@ -1,10 +1,13 @@
-**我建议把 LifeLoop 做成“跨生活领域的行动与上下文管家”，而不是“在 VS Code 里重新实现所有个人管理 app”。**
+# LifeLoop 跨领域场景与功能取舍
 
-本文统一汇总候选能力、产品边界、已实现能力和剩余实施评估；完整总表见
-[第九节](#九实施现状与剩余功能评估)。长期契约以
-[`LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md`](./plans/LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md)
-为准；可执行实现证据以 [`CAPABILITY-MATRIX.md`](./CAPABILITY-MATRIX.md) 为准；近期交付顺序
-以 [`ux-first.md`](./plans/ux-first.md) 为准。
+从[产品设计总览](README.md)查看现行场景和待修正项。本文保存各类选择的收益、成本、
+竞品参考与[生活场景示例](#四放进日常活动里它们如何共同工作)。
+[第九节](#九实施现状与剩余功能评估)记录当时的实现评估，后续变化见[能力矩阵](CAPABILITY-MATRIX.md)。
+
+2026-12-16 的[外部工具分工](plans/2026-12-16-external-tools-design.md)明确了表格、长日志与承诺的边界。已有投递表、房源表或购物清单时，默认链接原件。以下场景模板均按需选用。
+
+2026-12-15 更新见[指定周、任务取消与只读议程](plans/2026-12-15-week-cancellation-agenda-design.md)。
+[手机捕获](plans/2026-12-15-mobile-capture-design.md)支持新提醒进入 Inbox、主动关联日程和切回窗口检查。议程和关联只覆盖本库专属日历。下面的多日历方案仍是候选。
 
 目标应该是：
 
@@ -307,9 +310,9 @@ LifeLoop 应明确支持矩阵：本地 Markdown 核心、Foam 增强、Apple br
 ---
 ## 九、实施现状与剩余功能评估
 
-本节是当前实现与剩余候选的唯一整体汇总。v2 继续保存完整契约和反例；language roadmap
-保存 provider 边界；ownership ADR 保存外部系统决策。这里的“已实现”与“真实宿主已合格”
-分开，Roadmap 也不等于承诺实施。
+本节保留早期实现与候选成本的比较。表中的“当前”指当时评估的版本。
+键盘入口、等待中的独立跟进、专属空间和跨窗口同步后来都有变化。
+请结合[设计文档地图](README.md#设计文档地图)区分长期约束、后续决策与真实宿主证据。
 
 评估尺度：频率为日／周／月／事件触发／低频；收益指减少步骤、找回上下文或避免错误的
 程度；复用越高表示越能使用现有 query、mutation 和 native UI；成本包含实现与长期维护；
@@ -328,7 +331,7 @@ LifeLoop 应明确支持矩阵：本地 Markdown 核心、Foam 增强、Apple br
 | Add from Backlog | 已实现 Set Now、Schedule Today、Peek/Open 的意图区分 | 候选连续处理与真实列表连续性 |
 | Waiting → Next Action | 已实现独立 Complete/Create/Schedule/Clear 意图 | 当前 task-only 已验证只在明确 Waiting 任务下创建后续行动；Live Review 清除一个 direct Waiting 后保持 Waiting scope 并选择剩余相邻项；不把收到回复自动解释为完成或 Interaction |
 | Make Actionable / Help Me Start | 已实现轻量 Edit/Add step/Attach/Waiting/Someday | 不扩成 AI 拆解或新的 task workflow |
-| Today / Upcoming / Waiting / Projects / Linked Tasks | 已实现共享 predicates、事实信号和精确 SourceHandle；Upcoming 采用明天至 horizon 端点包含、actionable-only、有效日期最早命中且每项一次的契约 | 多日 Upcoming 已有连续 picker、Today title／Plan Today 可见入口、双日期展示、改期刷新、相邻选择和 session-only 返回；当前 task-only/Foam GUI 已验证可发现、键盘 action/cancel、Open 后查询/选择返回及 0 Problems，Foam 另验证改期后 deadline 仍命中时原地刷新和选择保持 |
+| Today / Upcoming / Waiting / Projects / Linked Tasks | 已实现共享 predicates、事实信号和精确 SourceHandle；Upcoming 采用明天至 horizon 端点包含、actionable-only、有效日期最早命中且每项一次的契约 | 多日 Upcoming 已有连续 picker、LifeLoop 侧栏菜单／Plan Today 可见入口、双日期展示、改期刷新、相邻选择和 session-only 返回；当前 task-only/Foam GUI 已验证可发现、键盘 action/cancel、Open 后查询/选择返回及 0 Problems，Foam 另验证改期后 deadline 仍命中时原地刷新和选择保持 |
 | Plan Today / Close Today and Plan Tomorrow | 已实现连续 native picker；区分期限、当日安排、旧计划和 Backlog 候选；晚间在同一流程复盘当天事实并规划明日；可打开规划日期所在周的 Focus 并返回原位置 | Focus/返回增量已有自动测试；2026-09-14 的隔离 task-only/Foam 0.44.6 宿主确认正确周文件及 picker/scope/长标题选择保留，Problems 为 0；此前两种 profile 已验证晚间 scope 切换、取消、显式安排、刷新与返回，task-only 另验证真实简体拼音组合输入 |
 | Projects 原地处理 | 已实现稳定节点及 Preview/Open/Add Next Action/Pause/Leave Unchanged；Preview 复用只读 Resumption 结果，同时显示本页与跨页 related work | membership 仍只统计 `task.page === project`；新 Preview/Review 返回有自动测试，2026-09-14 的隔离 task-only/Foam 0.44.6 宿主确认两组结果、边界说明、来源返回、0 Problems 且无 Foam provider error；不声称覆盖全部项目工作 |
 | Project Resumption / Closure Facts | 已实现只读 Project Preview／恢复简报；关闭前显示本页 open、跨页相关 open、Waiting 和已知 Reminder/Calendar bindings，状态写入重新验证 | task-only 已打开 paused-project 简报并在 closure facts 后取消，Project 保持 active；不声称发现全部项目工作或外部对象 |
@@ -383,7 +386,7 @@ deadline 去重，并明确表示“旧计划待处理”，不能自动滚到�
 | 跨 extension-host writer admission | 事件触发 | 很高安全收益 | 中 | 中高 | 多窗口同时 sync 使用不同 authority，产生覆盖或错误成功报告 | **启用多窗口 autoSync 前必须做** |
 | Plan Today → Replan → 当天复盘＋明日计划 | 日／事件触发 | 高 | 高 | 中 | 形成第二套 planner、混淆 deadline 与主动安排、自动 rollover | **最小实现完成，task-only/Foam K0 已通过**；明日安排需用户显式选择，简体拼音已在 native picker 验证 |
 | Weekly Review → 下周重点与 Backlog resurfacing | 周／月 | 高 | 高 | 小到中 | 强迫清积压、增加 cadence 状态、从当前状态伪造历史 | **最小实现完成，待新增出口 K0** |
-| 可操作的多日 Upcoming | 日／周 | 高 | 高 | 中 | 日期边界、旧目标、调整后丢 scope/选择 | **最小实现与当前 task-only/Foam K0 完成**；Today title、Plan Today 可见入口和 Command Palette 共用一个连续 picker |
+| 可操作的多日 Upcoming | 日／周 | 高 | 高 | 中 | 日期边界、旧目标、调整后丢 scope/选择 | **最小实现与当前 task-only/Foam K0 完成**；LifeLoop 侧栏菜单、Plan Today 可见入口和 Command Palette 共用一个连续 picker |
 | Add Progress / Resume Cue to Now | 日／事件触发 | 高 | 高 | 小 | stale Now、活动编辑器误目标、失败后输入丢失 | **薄入口、自动反例及当前 task-only/Foam host 验证完成**；只使用 session Now，不回退光标任务 |
 | Project resumption brief | 月／事件触发 | 高 | 高 | 中 | 把 mention 当进展、把生成时间当事实时间 | **最小实现完成，task-only K0 已通过**；只显示页面、相关任务和可靠完成事实 |
 | Review period facts / What changed | 周／月 | 中高 | 高 | 小到中 | 缺少通用 event store 时夸大历史完整性 | **最小实现完成，task-only K0 已通过**；仅 completion dates 与明确 dated interactions |
@@ -393,10 +396,10 @@ deadline 去重，并明确表示“旧计划待处理”，不能自动滚到�
 
 | 项目 | 频率／收益 | 成本 | 风险 | 准入结论 |
 |---|---|---:|---|---|
-| Calendar read-only Agenda | 日用潜力高 | 中高 | TCC/发布宿主、ICS 凭据与新鲜度、多 Calendar、全天/跨日、DST、recurring occurrence | `Product value: High / readiness: Needs capability spike`；比较 Calendar 并排、明确授权只读 ICS 与 EventKit，不建通用 provider |
+| Calendar read-only Agenda | 日用潜力高 | 中高 | 授权、全天、跨日、夏令时、重复实例 | 已实现专属日历单次事件的只读查看。实际条目待隔离验收，多日历与重复实例另行评估 |
 | Notes/Reminders/Calendar 真实宿主验证 | 事件触发，正确性收益高 | 中 | 权限、个人数据、外部对象清理、迟到同步 | 使用明确授权的可丢弃对象；fake 不能替代 |
 | Durable shared sync authority migration | 多 writer 时安全收益高 | 高 | 迁移旧 baseline、单写者、失败表达、provider/vault 隔离 | 单窗口当前 UX 不阻塞；新增 writer 或跨 host 前单独设计 |
-| Cancel / Drop | 周／事件触发，中高收益 | 中 | 与 Complete/Delete/Someday 混义，历史与外部完成状态不清 | 先确定状态政策与查询语义；未确定前不显示 |
+| Cancel / Drop | 周／事件触发，中高收益 | 中 | 与 Complete、Delete、Someday 混义，外部对象可能仍有效 | 已实现 Cancel Task 与 Reopen，保留原文，退出待办且不计成果。已有绑定先显式解除 |
 | Create Project from Task | 周，中等收益 | 中高 | 页面 collision、子树搬移、取消和部分失败 | Attach Page 不算完成；重复操作得到证据后再做 D3 |
 | Associate existing Calendar event | 事件触发，中等收益 | 高 | exact occurrence、master/instance、identifier 漂移、重复绑定 | 等 D4 identity/event selection 合格，不做模糊匹配 |
 | Project closure checks | 月／事件触发，中等收益 | 中 | 漏掉 open/waiting/binding 后给出虚假安全感 | **最小实现完成，task-only K0 已验证事实提示与取消无写入**；只显示本页/相关 open、Waiting 与已知 bindings，不自动完成或删除 |
@@ -503,7 +506,7 @@ Reminder engine、无边界双向同步、自动 identity merge、relationship/p
 
 这条活动链是描述性框架，不是新的状态机。用户可以从任意环节进入，也不需要让每件事经过或记录每个阶段。以下内容用于约束产品边界和评估候选方向，不生成新的整体 implementation backlog。
 
-“已有能力”与“已通过某个真实宿主入口验收”是两件事。当前实现状态以 [Capability Matrix](./CAPABILITY-MATRIX.md) 和当前 HEAD 为准；“可以拓展”不表示已经批准实施。
+以下判断对应各次评估所用的版本。当前覆盖见[场景与覆盖](README.md#场景与覆盖)，各项验证见[能力矩阵](CAPABILITY-MATRIX.md)。候选方向仍需使用证据。
 
 ## 一、LifeLoop 可以考虑拓展哪些通用核心能力？
 

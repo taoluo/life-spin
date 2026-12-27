@@ -1,5 +1,9 @@
 # LifeLoop UX-first 近期实施与验收计划
 
+> 这份计划记录 2026 年 9 月的体验试验与当时的验证范围。
+> 下文的默认关闭和缺少跨窗口保护描述旧版本。请从[产品设计总览](../README.md)查看当前取舍，
+> 从[同步指南](../USER-GUIDE.md#11-apple-notesreminders-与-calendar)查看专属空间、定时器和权限。
+
 状态：基于 `0febfe2` 的增量计划。
 上位边界：[`LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md`](./LifeLoop_Action_Loop_UX_Consolidated_Addendum_v2.md)。
 

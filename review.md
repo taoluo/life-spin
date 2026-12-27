@@ -1,3 +1,9 @@
+# LifeOS for VS Code 早期方案评议
+
+> **历史评议** · [原始愿景](LifeOS%20for%20VS%20Code.md) · [阶段计划](LifeOS%20Execution%20Plan.md) · [设计文档地图](docs/README.md#设计文档地图)
+>
+> 评分和建议针对当时的方案。下文建议 Notes 仅做单向捕获，后续设计允许待处理纯文本受限双向同步，详见 [Apple 同步沿革](docs/README.md#apple-同步沿革)。
+
 整体看，这个新 plan 的**方法论方向非常强**。如果把“公开社区长期使用后反复收敛出来的经验”与技术可实现性一起算，我会给：
 
 | 维度                                  |           评价 |

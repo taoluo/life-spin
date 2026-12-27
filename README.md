@@ -7,8 +7,9 @@ Closing that loop is the whole point:
 
     capture → context → act → today → done → review ↺
 
-Your notes stay ordinary Markdown, tasks stay ordinary checkboxes, and every view is derived —
-delete the index and rebuild it, and you have lost nothing.
+Your notes stay ordinary Markdown and tasks stay ordinary checkboxes. The search index can
+be rebuilt from Markdown. Apple connections, comparisons and conflicts have a separate local
+record. Rebuilding the index cannot restore that record.
 
 There are two implementations of the same idea. Both read the same vault.
 
@@ -28,20 +29,19 @@ interactions, derived reconnect signals, Person context and ordinary follow-up t
 Space Lua is an opt-in bounded subset; full SilverBullet UI, libraries and template compatibility
 are not promised. No personal notes or templates are converted automatically.
 
-## The documents, and which answers what
+## Design and evidence
 
-| | |
-|---|---|
-| [`LifeOS for VS Code.md`](LifeOS%20for%20VS%20Code.md) | what the system is, and what it refuses to become |
-| [`LifeOS Execution Plan.md`](LifeOS%20Execution%20Plan.md) | phases, decisions, gates, and what building it changed |
-| [`DESIGN.md`](DESIGN.md) | who owns which fact, and what the code may do to your Markdown |
-| [`WHY.md`](WHY.md) | why leave SilverBullet at all — including the case for not bothering |
-| [`COMPATIBILITY.md`](COMPATIBILITY.md) | which semantics are promised identical, and how that is proved |
-| [`ROADMAP.md`](ROADMAP.md) | the SilverBullet library's own scope |
-| [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md) | user-friendly setup, tutorial, daily/weekly workflows and command reference |
+Start with the [product overview](docs/README.md) for the daily and weekly workflows,
+what still falls short and when a new feature is worth its cost. Its
+[design map](docs/README.md#设计文档地图) connects the original LifeOS goals, later decisions
+and historical reviews. The [migration retrospective](docs/SILVERBULLET-TO-VSCODE.md) compares
+what we kept from SilverBullet with the original goals and remaining gaps.
+The [SilverBullet roadmap](ROADMAP.md) has its own phase numbering.
 
-Phases 0 to 3 are implemented. Phase 4 (rich views) and Phase 5 (AI) are **future roadmap, not
-scheduled** — the expected outcome is that most of them never ship, and that is a success.
+Use the [design contract](DESIGN.md) for ownership and safe edits, the
+[capability matrix](docs/CAPABILITY-MATRIX.md) for dated evidence and known exceptions, and
+the [compatibility contract](COMPATIBILITY.md) for the SilverBullet semantics we preserve.
+See the [user guide](docs/USER-GUIDE.md) for setup and daily use.
 
 ## The VS Code implementation
 
@@ -169,4 +169,4 @@ Driven against the real applications, which found four things no fake could:
 ## Licence
 
 MIT. Vendored SilverBullet sources are MIT, Copyright 2022 Zef Hemel — see
-[`vendor/silverbullet/PROVENANCE.md`](vendor/silverbullet/PROVENANCE.md).
+[the pinned source manifest](vendor/silverbullet/MANIFEST.json).

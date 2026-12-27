@@ -1,5 +1,10 @@
 # LifeOS execution plan — Phases 0 to 3, and the conditions for 4
 
+> This is the original phased plan. See the [product overview](docs/README.md) for the
+> current workflows and the [capability matrix](docs/CAPABILITY-MATRIX.md) for evidence.
+> Checkmarks here describe the plan at the time. Section 4 distinguishes technical checks
+> from the outcomes that require sustained use.
+
 > **2026-09-08 scope revision — current VS Code contract:**
 > [Foam / LifeLoop ownership](docs/plans/2026-09-08-foam-boundary.md) supersedes the
 > general PKM implementation assignments below. Foam owns ordinary note navigation,
